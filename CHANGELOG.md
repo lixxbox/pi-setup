@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `npm install` for its nested `scripts/package.json`. Depending on it here makes
   Node resolve it from this package root, so the skill keeps working after
   `pi install` re-clones the dependency tree.
+- `skills/grill-lixxbox/`: a `/grill-lixxbox` skill that interviews you
+  relentlessly about a plan until you reach shared understanding, then offers to
+  turn the result into a PRD. Registered `skills` in the `pi` manifest and in
+  `files`.
 
 ### Fixed
 

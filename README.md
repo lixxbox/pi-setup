@@ -18,6 +18,7 @@ Loaded by pi (declared in the `pi` manifest in `package.json`):
 | `web-browser` skill | Drive Chrome/Chromium over CDP: navigate, fill forms, screenshots | `node_modules/agent-stuff` (dependency) |
 | `github` skill | `gh` CLI for issues, PRs, CI runs and API queries | `node_modules/agent-stuff` (dependency) |
 | `/handoff` skill | Compact the conversation into a handoff document (`disable-model-invocation`) | `node_modules/mattpocock-skills` (dependency) |
+| `/grill-lixxbox` skill | Interview you relentlessly about a plan until you reach shared understanding | `skills/grill-lixxbox/` |
 | Fullscreen sidebar, `/sessions-manager`, `/tool-view`, `Ctrl+Shift+O` | SESSIONS (switch/rename/pin/delete sessions, resource shortcuts), CTX (context composition, TTFT/TPS), VIEW (Normal/Focus/Compact/Hidden for tool output and Thinking), tool/MCP counters, directory+branch footer | `node_modules/pi-ui-extension` (dependency) |
 
 Only the paths named in the `pi` manifest load — not the other extensions and
