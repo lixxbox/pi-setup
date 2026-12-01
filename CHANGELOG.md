@@ -29,6 +29,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   turn the result into a PRD. Registered `skills` in the `pi` manifest and in
   `files`.
 
+### Changed
+
+- Updated dependencies: `mattpocock-skills` to upstream `fe3b143`,
+  `@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent` to `^1.7.0`
+  (matching the installed pi), `@biomejs/biome` to `^2.6.9` and `typebox` to
+  `^1.4.7`. `pi-stuff` and `agent-stuff` were already at upstream `master`.
+- `biome.json`: migrated to the 2.6 schema (`rules.preset` instead of
+  `rules.recommended`) and excluded `**/*.md`, because biome 2.6 formats
+  Markdown by default and would have reflowed the README, AGENTS.md and the
+  `SKILL.md` files.
+
 ### Fixed
 
 - `pi install git:github.com/lixxbox/pi-setup` failed with `EALLOWGIT` under

@@ -66,10 +66,10 @@
     "typebox": "*"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.14",
-    "@earendil-works/pi-ai": "^1.6.0",
-    "@earendil-works/pi-coding-agent": "^1.6.0",
-    "typebox": "^1.1.24",
+    "@biomejs/biome": "^2.6.9",
+    "@earendil-works/pi-ai": "^1.7.0",
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "typebox": "^1.4.7",
     "typescript": "^5.0.0"
   }
 }

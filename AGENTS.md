@@ -59,6 +59,7 @@ manifest in `package.json` and in `files`** — neither is registered right now
 - **No build step** — pi loads `.ts` via jiti. Never add a build/compile step.
 - **Peer dependencies** — `@earendil-works/pi-ai`, `@earendil-works/pi-coding-agent`, `@earendil-works/pi-tui`, `@earendil-works/pi-agent-core`, `typebox` are provided by pi at runtime. List them as `peerDependencies` with `"*"` range. Do not bundle them.
 - **2-space indentation** — Enforced by biome.
+- **Markdown is not checked** — biome 2.6 formats Markdown by default; `files.includes` in `biome.json` excludes `**/*.md` so docs and `SKILL.md` files keep their hand-written layout.
 - **Themes require all 51 color tokens** — See `themes/setup.json` for the full list.
 
 ---
