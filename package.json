@@ -1,6 +1,6 @@
 {
   "name": "pi-setup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Personal pi setup — extensions and theme for my own pi workflow",
   "type": "module",
@@ -36,7 +36,8 @@
       "./extensions",
       "./node_modules/metes-pi-stuff/extensions/prd-loop-pro/index.ts",
       "./node_modules/metes-pi-stuff/extensions/todos/index.ts",
-      "./node_modules/pi-ui-extension/extensions/index.ts"
+      "./node_modules/pi-ui-extension/extensions/index.ts",
+      "./node_modules/pi-copy-message/extensions/copy-message.ts"
     ],
     "skills": [
       "./skills",
@@ -55,7 +56,8 @@
     "agent-stuff": "github:mitsuhiko/agent-stuff",
     "mattpocock-skills": "github:mattpocock/skills",
     "metes-pi-stuff": "github:meteyou/pi-stuff",
-    "pi-ui-extension": "^1.20.5",
+    "pi-copy-message": "^4.0.19",
+    "pi-ui-extension": "github:lixxbox/pi-ui-extension",
     "ws": "^8.23.0"
   },
   "peerDependencies": {
@@ -67,8 +69,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@earendil-works/pi-ai": "^1.7.0",
-    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
     "typebox": "^1.4.7",
     "typescript": "^5.0.0"
   }

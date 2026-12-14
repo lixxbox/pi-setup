@@ -19,13 +19,21 @@ Loaded by pi (declared in the `pi` manifest in `package.json`):
 | `github` skill | `gh` CLI for issues, PRs, CI runs and API queries | `node_modules/agent-stuff` (dependency) |
 | `/handoff` skill | Compact the conversation into a handoff document (`disable-model-invocation`) | `node_modules/mattpocock-skills` (dependency) |
 | `/grill-lixxbox` skill | Interview you relentlessly about a plan until you reach shared understanding | `skills/grill-lixxbox/` |
-| Fullscreen sidebar, `/sessions-manager`, `/tool-view`, `Ctrl+Shift+O` | SESSIONS (switch/rename/pin/delete sessions, resource shortcuts), CTX (context composition, TTFT/TPS), VIEW (Normal/Focus/Compact/Hidden for tool output and Thinking), tool/MCP counters, directory+branch footer | `node_modules/pi-ui-extension` (dependency) |
+| Fullscreen sidebar, `/sessions-manager`, `/tool-view`, `Ctrl+Shift+O` | SESSIONS (switch/rename/pin/delete sessions, resource shortcuts), CTX (context composition, TTFT/TPS), VIEW (Normal/Focus/Compact/Hidden for tool output and Thinking), ACTIONS (clickable quick commands, configurable via `pi-ui-extension/actions.json`), tool/MCP counters, directory+branch footer | `node_modules/pi-ui-extension` (fork `lixxbox/pi-ui-extension`) |
+| `/copy-message`, `/copy-user` commands | Copy session messages: searchable picker with `/copy-message`, or direct copies like `/copy-message latest` and `/copy-user` | `node_modules/pi-copy-message` (dependency) |
 
 Only the paths named in the `pi` manifest load — not the other extensions and
 skills that `pi-stuff`, `agent-stuff` and `mattpocock-skills` ship.
 
 `pi-ui-extension` needs fullscreen TUI mode (`--tui-mode fullscreen`, the
-default) and a wide terminal; in `regular` mode it stays inactive.
+default) and a wide terminal; in `regular` mode it stays inactive. Our
+`lixxbox/pi-ui-extension` fork adds the ACTIONS panel with default **+ New**
+(`/new`), **Copy** (`/copy`) and **Msg** (`/copy-message latest`, shown when
+`pi-copy-message` is loaded). Add more slash commands in
+`~/.pi/agent/pi-ui-extension/actions.json`; see the fork's README for the JSON
+example. Do not install `npm:pi-ui-extension` or `npm:pi-copy-message`
+separately — this package already loads both, and a second copy of
+`pi-ui-extension` duplicates the sidebar and conflicts on `Ctrl+Shift+O`.
 
 Repo tooling (not loaded by pi):
 
@@ -73,7 +81,8 @@ pi install git:github.com/lixxbox/pi-setup
 Pi clones the repo, reconciles it to the configured ref (default branch unless
 you append `@<tag-or-commit>`, e.g. `git:github.com/lixxbox/pi-setup@v0.1.0`),
 and installs the dependencies, so `pi-stuff`, `agent-stuff`,
-`mattpocock-skills` and `pi-ui-extension` are fetched automatically. The
+`mattpocock-skills`, the `pi-ui-extension` fork and `pi-copy-message` are
+fetched automatically. The
 `github:` specs are fetched over SSH (`git+ssh://git@github.com/...`), so a
 GitHub SSH key must be available; `.npmrc` (`allow-git=root`) is what lets the
 install through on npm 12.
@@ -94,7 +103,8 @@ pi -e /path/to/pi-setup     # or: pi -e git:github.com/lixxbox/pi-setup
 | git source | `pi update git:github.com/lixxbox/pi-setup` |
 | Local path | `git pull` in the checkout, then `/reload` in pi |
 | Git dependencies | `npm update` in the checkout (they follow their `master` branches), then `/reload` |
-| `pi-ui-extension` | bump its range in `package.json`, `npm install`, then `/reload` |
+| `pi-ui-extension` fork | update the fork, then `npm update pi-ui-extension` and commit `package-lock.json`, or bump its ref in `package.json` and `npm install` |
+| `pi-copy-message` | bump its range in `package.json`, `npm install`, then `/reload` |
 | Pi itself + all packages | `pi update --all` |
 
 Additional commands:

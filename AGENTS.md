@@ -18,23 +18,24 @@ API-compatible.
 ```
 extensions/index.ts   # Extension entry point (tools, commands, events)
 themes/setup.json     # Theme with all 51 color tokens
-node_modules/          # dependencies: pi-stuff, agent-stuff, mattpocock-skills, pi-ui-extension
+node_modules/          # dependencies: pi-stuff, agent-stuff, mattpocock-skills, pi-ui-extension fork, pi-copy-message
 package.json          # Pi manifest, peer deps, dev scripts (private package)
 biome.json            # Linter/formatter config
 tsconfig.json         # Type checking only (noEmit)
 .agents/skills/       # Agent skills for developing this package
 ```
 
-Third-party extensions and skills are **not vendored**. They come from three git
-dependencies (branch `master`, commits pinned in `package-lock.json`) and one npm
-package (range in `package.json`, resolved version pinned in the lockfile):
+Third-party extensions and skills are **not vendored**. They come from four git
+dependencies (commits pinned in `package-lock.json`) and one npm package (range
+in `package.json`, resolved version pinned in the lockfile):
 
 | Dependency | What is loaded from it |
 | --- | --- |
 | `pi-stuff` (`github:meteyou/pi-stuff`, installed as `metes-pi-stuff`) | the `prd-loop-pro` and `todos` extensions |
 | `agent-stuff` (`github:mitsuhiko/agent-stuff`) | the `web-browser` and `github` skills |
 | `mattpocock-skills` (`github:mattpocock/skills`) | the `handoff` skill |
-| `pi-ui-extension` (`npm:pi-ui-extension`) | the fullscreen sidebar extension: SESSIONS, CTX, VIEW, footer |
+| `pi-ui-extension` (`github:lixxbox/pi-ui-extension`, own fork) | the fullscreen sidebar extension: SESSIONS, CTX, VIEW, ACTIONS, footer |
+| `pi-copy-message` (`npm:pi-copy-message`) | `/copy-message` and `/copy-user` commands |
 
 Each is referenced through its `node_modules` path in the `pi` manifest, which
 acts as a filter: the other resources those repos ship stay unloaded.
@@ -47,7 +48,10 @@ resolve it from this package root, so the skill survives a re-clone by
 
 `pi-ui-extension` only renders in **fullscreen TUI mode** (`--tui-mode
 fullscreen`, the default) on a wide terminal, and keeps its own state under
-`<agent dir>/pi-ui-extension/` (sidebar width, pinned sessions, tool view mode).
+`<agent dir>/pi-ui-extension/` (sidebar width, pinned sessions, tool view mode,
+and the optional `actions.json` quick-action list). Never install
+`npm:pi-ui-extension` or `npm:pi-copy-message` alongside this package: a second
+`pi-ui-extension` duplicates the sidebar and conflicts on `Ctrl+Shift+O`.
 
 Skills land in `skills/<name>/SKILL.md` and prompt templates in
 `prompts/<name>.md`. **When adding either, register the directory in the `pi`

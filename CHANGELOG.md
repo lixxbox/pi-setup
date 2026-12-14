@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - Unreleased
+
+### Added
+
+- Clickable **ACTIONS** panel below VIEW in the fullscreen sidebar, backed by
+  our `lixxbox/pi-ui-extension` fork. Defaults are `+ New` (`/new`), `Copy`
+  (`/copy`) and `Msg` (`/copy-message latest`, shown when `pi-copy-message` is
+  loaded). Additional slash commands can be added in
+  `~/.pi/agent/pi-ui-extension/actions.json`; clicks dispatch commands directly
+  without extra input or an LLM request.
+- `pi-copy-message` as a dependency, loaded by the `pi` manifest, so
+  `/copy-message` and `/copy-user` ship with the package.
+
+### Changed
+
+- `pi-ui-extension` now comes from the `lixxbox/pi-ui-extension` fork (v1.30.1
+  codebase) instead of `npm:pi-ui-extension@1.20.5`, keeping the ACTIONS panel
+  out of `node_modules` and update-safe.
+- Bumped `@earendil-works/pi-ai` and `@earendil-works/pi-coding-agent` dev
+  dependencies to `^1.10.0` to match Pi 1.10.0.
+
+### Fixed
+
+- Removed the duplicate global `npm:pi-ui-extension` (v1.30.1) and manual
+  `npm:pi-copy-message` package entries, which loaded a second sidebar and
+  triggered the `Ctrl+Shift+O` shortcut conflict. Both now load exactly once
+  through this package.
+
 ## [0.1.0] - Unreleased
 
 ### Added
